@@ -19,8 +19,11 @@ with open("/app/report.json", "w") as out:
         {
             "total_requests": total,
             "unique_ips": len(ips),
+            "path_counts": dict(sorted(paths.items())),
             "top_path": paths.most_common(1)[0][0],
         },
         out,
+        indent=2,
+        sort_keys=True,
     )
 print("wrote /app/report.json")
